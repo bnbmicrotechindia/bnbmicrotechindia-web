@@ -40,9 +40,9 @@
     <span style="color:#c792ea">return</span> <span style="color:#d6deeb">res</span><span style="color:#89ddff">.</span><span style="color:#82aaff">json</span><span style="color:#89ddff">()</span>`
     },
     curl: {
-      raw: `curl -X GET \\\n  https://ic-taupe.vercel.app/api/jobs/BNB-45X-2084 \\\n  -H "Authorization: Bearer b2b_partner_live" \\\n  -H "X-Bench-Optics: 45X-STEREO"`,
+      raw: `curl -X GET \\\n  https://bnbmicrotech.vercel.app/api/jobs/BNB-45X-2084 \\\n  -H "Authorization: Bearer b2b_partner_live" \\\n  -H "X-Bench-Optics: 45X-STEREO"`,
       html: `<span style="color:#82aaff">curl</span> <span style="color:#d6deeb">-X</span> <span style="color:#ffcb6b">GET</span> <span style="color:#89ddff">\\</span>
-  <span style="color:#d6deeb">https://ic-taupe.vercel.app/api/jobs/BNB-45X-2084</span> <span style="color:#89ddff">\\</span>
+  <span style="color:#d6deeb">https://bnbmicrotech.vercel.app/api/jobs/BNB-45X-2084</span> <span style="color:#89ddff">\\</span>
   <span style="color:#d6deeb">-H</span> <span style="color:#c3e88d">"Authorization: Bearer b2b_partner_live"</span> <span style="color:#89ddff">\\</span>
   <span style="color:#d6deeb">-H</span> <span style="color:#c3e88d">"X-Bench-Optics: 45X-STEREO"</span>`
     }
