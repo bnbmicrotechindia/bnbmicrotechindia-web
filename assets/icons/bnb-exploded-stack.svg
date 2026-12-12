@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="551" height="513" viewBox="0 0 551 513" fill="none">
+  <!-- L1: Display Optics & TrueTone OLED Assembly (Top isometric slab) -->
+  <path stroke="#fff" d="M222 121.5 17 69.7V53L222 .5l202 52.5v16.7zm0-18.6L17 53m205 49.9L424 53m-202 49.9v18.6"/>
+  <path stroke="#fff" stroke-opacity=".45" d="M190 43.5 256 60m-42-22.5 18 4.8"/>
+  <!-- Dashed callout L1 -->
+  <path stroke="#fff" stroke-dasharray="5 5" d="M427 60.5h94"/>
+  <text x="530" y="65" fill="#fff" font-family="IBM Plex Sans, Geist, sans-serif" font-size="13" font-weight="500" letter-spacing="0.06em">L1</text>
+
+  <!-- L2: Interposer & Thermal Shielding Frame (Second isometric board) -->
+  <path stroke="#fff" d="M222 258.5 1 204v-27.3l221.5-55.2 218 55.2V204z"/>
+  <path stroke="#fff" d="m1 176.7 221 55.2 218.5-55.2m-218.5 55.2v26.6"/>
+  <path stroke="#fff" stroke-opacity=".65" d="m130 176 92-23 92 23-92 23zm46 11.5 46-11.5 46 11.5"/>
+  <!-- Dashed callout L2 -->
+  <path stroke="#fff" stroke-dasharray="5 5" d="M441 184.5h80"/>
+  <text x="530" y="189" fill="#fff" font-family="IBM Plex Sans, Geist, sans-serif" font-size="13" font-weight="500" letter-spacing="0.06em">L2</text>
+
+  <!-- L3: Dual-Layer Logic Board & BGA Chip Array (#F0503C highlighted active silicon) -->
+  <path stroke="#F0503C" stroke-width="1.35" d="M221.5 260.5 24.5 308.5l197 48 197-48z"/>
+  <path stroke="#F0503C" stroke-width="1.1" d="M221.5 276.5 130 299l91.5 22.5L313 299z"/>
+  <path stroke="#F0503C" stroke-opacity=".75" d="m186 293 35.5-8.8 35.5 8.8-35.5 8.8zM168 308.5l18-4.5m71 4.5 18-4.5"/>
+  <!-- BGA micro ball matrix indicators -->
+  <circle cx="221.5" cy="293" r="2" fill="#F0503C"/>
+  <circle cx="206" cy="293" r="1.5" fill="#F0503C"/>
+  <circle cx="237" cy="293" r="1.5" fill="#F0503C"/>
+  <circle cx="221.5" cy="300" r="1.5" fill="#F0503C"/>
+  <circle cx="221.5" cy="286" r="1.5" fill="#F0503C"/>
+  <!-- Vertical axis link -->
+  <path stroke="#fff" stroke-dasharray="4 4" stroke-opacity=".7" d="M222 358v22"/>
+  <path stroke="#F0503C" stroke-dasharray="4 4" stroke-opacity=".7" d="M222 238v22"/>
+  <!-- Dashed callout L3 -->
+  <path stroke="#F0503C" stroke-dasharray="5 5" d="M418 308.5h103"/>
+  <text x="530" y="313" fill="#F0503C" font-family="IBM Plex Sans, Geist, sans-serif" font-size="13" font-weight="600" letter-spacing="0.06em">L3</text>
+
+  <!-- L4: Lower Chassis, BMS Battery Micro-Weld & Flex Plane (Bottom isometric slab) -->
+  <path stroke="#fff" d="M220.7 511.5 440.5 457.5v-24l-219.8-54-219.2 54v24z"/>
+  <path stroke="#fff" d="m1.5 433.5 219.2 54.7 219.8-54.7m-219.8 54.7v23.3"/>
+  <path stroke="#fff" stroke-opacity=".55" d="m118 433.5 102.7 25.5 103-25.5-103-25.5zm42 0h42m39 0h42"/>
+  <!-- Dashed callout L4 -->
+  <path stroke="#fff" stroke-dasharray="5 5" d="M441 447.5h80"/>
+  <text x="530" y="452" fill="#fff" font-family="IBM Plex Sans, Geist, sans-serif" font-size="13" font-weight="500" letter-spacing="0.06em">L4</text>
+</svg>

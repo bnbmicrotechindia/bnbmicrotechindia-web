@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="679" height="374" viewBox="0 0 679 374" fill="none">
+  <!-- Precision CAD Axis & Optical Cone (45X Stereo Bench Schematic) -->
+  <g stroke="#F0503C" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top 45X Stereo Optical Objective & Calibration Cone -->
+    <ellipse cx="339.5" cy="48" rx="64" ry="20" stroke-width="1.35"/>
+    <path d="M275.5 48v34c0 11 28.6 20 64 20s64-9 64-20V48" stroke-width="1.35"/>
+    <ellipse cx="339.5" cy="82" rx="46" ry="13" stroke-width="1" stroke-opacity=".75"/>
+    <path d="M293.5 82 238 192M385.5 82 441 192" stroke-dasharray="4 4" stroke-opacity=".55"/>
+
+    <!-- Isometric Preheater Bench Base & CNC Clamps -->
+    <path d="M339.5 170 618 238 339.5 326 61 238Z" stroke-width="1.4"/>
+    <path d="M61 238v22l278.5 88 278.5-88v-22" stroke-width="1.3"/>
+    <path d="M339.5 326v22" stroke-width="1.2"/>
+
+    <!-- Inner PCB Carrier Fixture & Dual-Layer Logic Board -->
+    <path d="M339.5 186 552 238 339.5 304 127 238Z" stroke-width="1.25"/>
+    <path d="M339.5 198 486 234 339.5 280 193 234Z" stroke-width="1" stroke-opacity=".85"/>
+
+    <!-- Elevated BGA IC Chip above Logic Board Pad Matrix -->
+    <path d="M339.5 130 412 148 339.5 168 267 148Z" fill="#000" fill-opacity=".6" stroke-width="1.4"/>
+    <path d="M267 148v10l72.5 20 72.5-20v-10" stroke-width="1.2"/>
+    <path d="M339.5 168v10" stroke-width="1.1"/>
+    <!-- Vertical alignment guides for BGA pins -->
+    <path d="M286 164v54M339.5 178v48M393 164v54" stroke-dasharray="3 3" stroke-opacity=".7"/>
+
+    <!-- Thermal / VDD_MAIN diagnostic trace vectors -->
+    <path d="M235 234h-82l-26-26M444 234h82l26-26" stroke-width="1" stroke-opacity=".7"/>
+    <circle cx="127" cy="208" r="3" fill="#F0503C"/>
+    <circle cx="552" cy="208" r="3" fill="#F0503C"/>
+    <circle cx="339.5" cy="236" r="4" fill="#F0503C" fill-opacity=".35"/>
+
+    <!-- Corner bench ticks & caliper rails -->
+    <path d="M40 130h28M54 116v28M611 130h28M625 116v28M40 318h28M54 304v28M611 318h28M625 304v28" stroke-width="1" stroke-opacity=".5"/>
+  </g>
+</svg>
