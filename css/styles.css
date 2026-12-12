@@ -930,10 +930,11 @@ h1, h2, h3, h4, h5, h6 {
 .layer-card {
   background-color: var(--bg-deep);
   padding: 24px 28px;
-  display: flex;
-  align-items: flex-start;
-  gap: 28px;
-  max-width: 560px;
+  display: grid;
+  grid-template-columns: 195px 1fr;
+  gap: 6px 24px;
+  align-items: start;
+  max-width: 600px;
 }
 
 .layer-card--offset {
@@ -947,18 +948,20 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0.12em;
   color: var(--accent);
   padding-top: 3px;
-  flex-shrink: 0;
+  grid-row: 1 / span 2;
 }
 
 .layer-card__title {
+  grid-column: 2;
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 500;
   color: var(--text-primary);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .layer-card__desc {
+  grid-column: 2;
   font-size: 14px;
   line-height: 1.45;
   color: var(--text-muted);
@@ -2819,7 +2822,19 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .layer-card {
-    padding: 22px 20px;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    max-width: none;
+    padding: 20px;
+  }
+
+  .layer-card__code {
+    grid-row: auto;
+  }
+
+  .layer-card__title,
+  .layer-card__desc {
+    grid-column: 1;
   }
 
   .layer-card--offset {

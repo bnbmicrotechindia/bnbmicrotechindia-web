@@ -173,8 +173,19 @@
   }
 
   function initScrollReveal() {
-    const nodes = document.querySelectorAll("[data-reveal]");
+    const nodes = Array.from(document.querySelectorAll("[data-reveal]"));
     if (!nodes.length) return;
+
+    const revealVisibleOrPassed = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      for (const n of nodes) {
+        if (n.classList.contains("is-revealed")) continue;
+        const r = n.getBoundingClientRect();
+        if (r.top <= vh + 60) {
+          n.classList.add("is-revealed");
+        }
+      }
+    };
 
     if (!("IntersectionObserver" in window)) {
       nodes.forEach((n) => n.classList.add("is-revealed"));
@@ -190,10 +201,12 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
     );
 
     nodes.forEach((node) => observer.observe(node));
+    window.addEventListener("scroll", revealVisibleOrPassed, { passive: true });
+    revealVisibleOrPassed();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
