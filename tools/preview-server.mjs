@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
 const PORT = Number(process.env.PORT || 3000);
 
 const MIME = {
@@ -22,16 +23,15 @@ const MIME = {
 
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
-  let candidate = path.normalize(path.join(__dirname, urlPath));
+  let candidate = path.normalize(path.join(ROOT, urlPath));
 
   // Prevent path traversal outside workspace root
-  if (!candidate.startsWith(__dirname)) {
+  if (!candidate.startsWith(ROOT)) {
     res.writeHead(403);
     return res.end("Forbidden");
   }
 
   // Redirect clean directory URLs without trailing slash (e.g. /about -> /about/)
-  // so relative asset links resolve cleanly.
   if (fs.existsSync(candidate) && fs.statSync(candidate).isDirectory()) {
     if (!urlPath.endsWith("/")) {
       res.writeHead(301, { Location: `${urlPath}/` });
@@ -41,7 +41,7 @@ const server = http.createServer((req, res) => {
   }
 
   if (!fs.existsSync(candidate) || !fs.statSync(candidate).isFile()) {
-    const notFound = path.join(__dirname, "404.html");
+    const notFound = path.join(ROOT, "404.html");
     res.writeHead(404, { "Content-Type": MIME[".html"] });
     return fs.createReadStream(notFound).pipe(res);
   }

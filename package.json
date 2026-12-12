@@ -5,7 +5,7 @@
   "description": "BNB Micro Tech India Private Limited static multi-page website built with the Armature design system and bundled fonts/assets.",
   "type": "module",
   "scripts": {
-    "start": "node server.mjs",
-    "dev": "node server.mjs"
+    "start": "node tools/preview-server.mjs",
+    "dev": "node tools/preview-server.mjs"
   }
 }
