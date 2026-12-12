@@ -58,11 +58,16 @@
       toggle.setAttribute("aria-expanded", String(open));
       drawer.classList.toggle("is-open", open);
       if (backdrop) backdrop.classList.toggle("is-open", open);
+      document.body.style.overflow = open ? "hidden" : "";
     };
 
     toggle.addEventListener("click", () => {
       const next = toggle.getAttribute("aria-expanded") !== "true";
       setOpen(next);
+    });
+
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
     });
 
     if (backdrop) {
@@ -71,6 +76,10 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") setOpen(false);
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1199) setOpen(false);
     });
   }
 
