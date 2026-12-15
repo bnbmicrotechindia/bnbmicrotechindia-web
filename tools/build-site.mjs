@@ -1,4 +1,4 @@
-// Generates every HTML page of the site. Run: npm run build
+// Generates every HTML page of the site. Run: npm run generate (not "build", which Vercel would run without the tools folder)
 // Page sections live in sections.mjs; service, blog and legal copy lives in content.json.
 import fs from "node:fs";
 import path from "node:path";

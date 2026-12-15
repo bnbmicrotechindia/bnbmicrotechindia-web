@@ -7,6 +7,6 @@
   "scripts": {
     "start": "node tools/preview-server.mjs",
     "dev": "node tools/preview-server.mjs",
-    "build": "node tools/build-site.mjs"
+    "generate": "node tools/build-site.mjs"
   }
 }
