@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" fill="#1296FF"/>
-  <!-- Outer IC package frame & BGA perimeter pins -->
-  <path stroke="#fff" stroke-width="2.4" stroke-linecap="square" d="M22 12v6m10-6v6m10-6v6M22 46v6m10-6v6m10-6v6M12 22h6m-6 10h6m-6 10h6M46 22h6m-6 10h6m-6 10h6"/>
-  <rect x="18" y="18" width="28" height="28" rx="3" stroke="#fff" stroke-width="2.4"/>
-  <!-- Silicon die core with BNB # crossbar lattice -->
-  <rect x="26" y="26" width="12" height="12" rx="1.5" fill="#fff"/>
-  <path stroke="#1296FF" stroke-width="1.8" d="M29.5 28v8m5-8v8M28 30.5h8m-8 3h8"/>
-</svg>

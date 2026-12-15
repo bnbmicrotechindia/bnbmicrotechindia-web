@@ -1,0 +1,254 @@
+{
+ "services": [
+  {
+   "slug": "advanced-ic-replacement",
+   "title": "Advanced IC Replacement",
+   "desc": "Replacement of Hydra/Tristar charging ICs, Power PMICs, and Baseband controllers under 45X stereo optical zoom.",
+   "img": "ic-replacement.webp",
+   "spec": {
+    "TURNAROUND": "2 - 4 Hours",
+    "BENCH OPTICS": "45X STEREO ZOOM",
+    "DISCIPLINE": "BGA &amp; QFN",
+    "QUALITY CONTROL": "Bench Verified"
+   },
+   "h": [
+    "Micro-surgical IC replacement engineered for flagship logic boards",
+    "Key Technical Execution"
+   ],
+   "p": [
+    "Modern smartphones, MacBooks, and laptops pack power management, USB-C PD charging control, and RF baseband logic inside ultra-dense BGA packages. BNB Micro Tech performs surgical IC desoldering, pad dressing, precision stencil reballing, and reflow under 45X optical magnification without stressing adjacent multilayer traces.",
+    "Designed specifically for partner repair shops, retail dealers, and regional service centers, every logic board undergoes DC current draw profiling, diode-mode impedance checks, and sustained thermal load testing before dispatch."
+   ],
+   "li": [
+    "<strong>Hydra / Tristar &amp; USB-C Controllers —</strong> Fast charging IC replacement and VBUS power negotiation restoration.",
+    "<strong>Main PMIC &amp; Audio Codec Rework —</strong> Multilayer power rail balancing across AP, GPU, and peripheral domains.",
+    "<strong>Baseband &amp; RF Transceiver Reballing —</strong> No-service / searching fault resolution using calibrated BGA stencils.",
+    "<strong>45X Optical Alignment —</strong> Zero solder bridge verification across 0.35mm pitch ball grid arrays."
+   ],
+   "rel": [
+    "dual-layer-motherboard-splitting",
+    "ultrasonic-water-damage-bath"
+   ]
+  },
+  {
+   "slug": "dual-layer-motherboard-splitting",
+   "title": "Dual-Layer Motherboard Splitting",
+   "desc": "Interposer separation, pad cleaning, intermediate solder stencil reballing, and VDD_MAIN short isolation.",
+   "img": "dual-layer.webp",
+   "spec": {
+    "TURNAROUND": "Same-Day",
+    "BENCH OPTICS": "HEATED INTERPOSER JIG",
+    "DISCIPLINE": "Sandwich PCB",
+    "QUALITY CONTROL": "Signal &amp; Boot QC"
+   },
+   "h": [
+    "Non-destructive separation and re-bonding for stacked mobile motherboards",
+    "Sandwich PCB Workflow"
+   ],
+   "p": [
+    "Dual-layer interposer motherboards pack AP and RF boards tightly around perimeter tin-bismuth pads, making internal short circuits, baseband drops, or impact-fractured interposer joints impossible to service without separation.",
+    "Our Component Lab isolates VDD_MAIN and secondary rails using thermal imaging and rosin tracing, cleans oxidized interposer pads under 45X zoom, reballs the middle frame with custom alloy stencils, and re-bonds both halves cleanly."
+   ],
+   "li": [
+    "<strong>Controlled Interposer Separation —</strong> Precision preheating protects surrounding underfilled CPU and NAND dies.",
+    "<strong>VDD_MAIN Short Isolation —</strong> Thermal camera localization eliminates shorted SMD filter capacitors rapidly.",
+    "<strong>Perimeter Frame Reballing —</strong> Uniform solder sphere height prevents RF dropouts, Wi-Fi loss, or panic logs.",
+    "<strong>Full Test-Fixture Validation —</strong> Bottom and top layer verification on diagnostic sockets prior to final seal."
+   ],
+   "rel": [
+    "advanced-ic-replacement",
+    "emergency-chip-off-forensics"
+   ]
+  },
+  {
+   "slug": "ultrasonic-water-damage-bath",
+   "title": "Ultrasonic Water Damage Bath",
+   "desc": "Chemical de-oxidation baths, charred SMD capacitor replacements, and microscopic 0.01mm jumper routing.",
+   "img": "ultrasonic-bath.webp",
+   "spec": {
+    "TURNAROUND": "4 - 6 Hours",
+    "BENCH OPTICS": "45X TRACE INSPECTION",
+    "DISCIPLINE": "Liquid Recovery",
+    "QUALITY CONTROL": "Full Rail Check"
+   },
+   "h": [
+    "Chemical de-oxidation and microscopic pad rebuilding for liquid-damaged electronics",
+    "Corrosion Restoration Protocol"
+   ],
+   "p": [
+    "Liquid ingress triggers rapid electrolysis across powered logic boards, corroding fine copper traces and burning microscopic filter caps within minutes. Simple isopropyl brushing leaves salts trapped beneath BGA chips.",
+    "BNB Micro Tech runs staged ultrasonic cavitation cleaning with PCB-safe de-oxidizing chemistry, replaces charred SMD components, reconstructs rotted pads with 0.01mm copper jumpers, and seals trace restorations with UV solder mask."
+   ],
+   "li": [
+    "<strong>Ultrasonic Cavitation Cleaning —</strong> Dislodges hidden mineral deposits underneath BGA shields and memory ICs.",
+    "<strong>Charred SMD Replacement —</strong> Measured boardview lookup restores exact capacitance and resistance tolerances.",
+    "<strong>0.01mm Micro-Jumper Routing —</strong> Rebuilds corroded FPC connector pads, backlight lines, and I2C buses.",
+    "<strong>UV Cure Solder Masking —</strong> Prevents future oxidation and shorts across repaired micro-traces."
+   ],
+   "rel": [
+    "emergency-chip-off-forensics",
+    "dual-layer-motherboard-splitting"
+   ]
+  },
+  {
+   "slug": "original-oled-and-truetone",
+   "title": "Original OLED & TrueTone",
+   "desc": "Factory-calibrated Super Retina XDR panels with TrueTone serial EEPROM transfer and 120Hz ProMotion retention.",
+   "img": "oled-truetone.webp",
+   "spec": {
+    "TURNAROUND": "45 Mins",
+    "BENCH OPTICS": "EEPROM PROGRAMMER",
+    "DISCIPLINE": "Display &amp; EEPROM",
+    "QUALITY CONTROL": "TrueTone Verified"
+   },
+   "h": [
+    "Factory display calibration preserving ambient color, ProMotion, and serial data",
+    "Display Optics Standards"
+   ],
+   "p": [
+    "Standard screen swaps strip original display serial identifiers, disabling TrueTone ambient adaptation, lowering refresh smoothness, or triggering system warnings on flagship smartphones and tablets.",
+    "Our Display Optics bench extracts original EEPROM calibration data (or reconstructs missing data via motherboard serial binding), preserving full color fidelity, touch IC transfer, and 120Hz ProMotion responsiveness."
+   ],
+   "li": [
+    "<strong>TrueTone EEPROM Transfer —</strong> Read-write cloning retains adaptive white balance across ambient lighting.",
+    "<strong>Touch IC Transplantation —</strong> Micro-soldering original display touch controllers eliminates non-genuine prompts.",
+    "<strong>120Hz ProMotion Retention —</strong> Panel driver validation guarantees smooth variable refresh rates and touch sampling.",
+    "<strong>Dust-Free Seal &amp; Pressure Test —</strong> Clean gasket seating protects internal optics from dust and moisture ingress."
+   ],
+   "rel": [
+    "battery-and-bms-micro-weld",
+    "advanced-ic-replacement"
+   ]
+  },
+  {
+   "slug": "battery-and-bms-micro-weld",
+   "title": "Battery & BMS Micro-Weld",
+   "desc": "Zero-cycle high-capacity cells with original BMS board spot-welded to prevent 'Important Battery Message' alerts.",
+   "img": "bms-weld.webp",
+   "spec": {
+    "TURNAROUND": "45 Mins",
+    "BENCH OPTICS": "PULSE SPOT-WELDER",
+    "DISCIPLINE": "Energy Architecture",
+    "QUALITY CONTROL": "100% Health Readout"
+   },
+   "h": [
+    "Encrypted battery BMS preservation for clean health reporting and cycle reset",
+    "BMS Micro-Weld Highlights"
+   ],
+   "p": [
+    "Modern smartphones cryptographically pair their Battery Management System (BMS) IC with the logic board CPU. Generic aftermarket batteries immediately display intrusive alerts and block battery health metrics.",
+    "We pair brand-new zero-cycle high-density lithium cells directly onto the customer&#x27;s original serialized BMS protection board via dual-pulse nickel spot-welding and programmer cycle calibration."
+   ],
+   "li": [
+    "<strong>Original BMS Retention —</strong> Zero &#x27;Important Battery Message&#x27; warnings and intact battery health percentage.",
+    "<strong>Precision Nickel Spot-Welding —</strong> Controlled dual-pulse energy avoids thermal damage to BMS flex circuitry.",
+    "<strong>Zero-Cycle High-Capacity Cells —</strong> Tested internal impedance matches OEM discharge curves under peak CPU load.",
+    "<strong>Charge-Cycle Diagnostics —</strong> Verification of fast charge negotiation, thermistor telemetry, and shutdown safety."
+   ],
+   "rel": [
+    "original-oled-and-truetone",
+    "advanced-ic-replacement"
+   ]
+  },
+  {
+   "slug": "emergency-chip-off-forensics",
+   "title": "Emergency Chip-Off Forensics",
+   "desc": "Direct NAND socket readouts and paired-CPU transfer for physically crushed or severely water-destroyed boards.",
+   "img": "nand-chipoff.webp",
+   "spec": {
+    "TURNAROUND": "24 - 48 Hours",
+    "BENCH OPTICS": "BGA SOCKET READER",
+    "DISCIPLINE": "NAND &amp; CPU Swap",
+    "QUALITY CONTROL": "Strict Data Confidentiality"
+   },
+   "h": [
+    "Last-resort silicon data extraction when motherboards are beyond structural repair",
+    "Forensic Recovery Capabilities"
+   ],
+   "p": [
+    "When a smartphone or MacBook suffers catastrophic crush trauma or severe liquid burnout, valuable business documents, photos, and encrypted partitions remain trapped inside unbootable storage silicon.",
+    "Our Component Lab extracts raw NAND storage (and paired hardware decryption silicon where required by encrypted architectures) onto known-good donor logic boards or direct BGA test sockets for temporary boot &amp; extraction."
+   ],
+   "li": [
+    "<strong>Direct NAND Socket Readouts —</strong> Clean extraction and reading for compatible UFS/eMMC storage architectures.",
+    "<strong>Donor Board CPU + NAND Swaps —</strong> Paired hardware transfer onto clean donor PCBs restores temporary bootability.",
+    "<strong>Micro-Cracked Trace Bypass —</strong> Surgical restoration of minimum boot rails to avoid full board rebuild costs.",
+    "<strong>B2B Partner Confidentiality —</strong> Strict chain-of-custody data handling for shops, dealers, and enterprise clients."
+   ],
+   "rel": [
+    "ultrasonic-water-damage-bath",
+    "dual-layer-motherboard-splitting"
+   ]
+  }
+ ],
+ "posts": [
+  {
+   "slug": "dual-layer-motherboard-interposer-reballing",
+   "title": "How Heated Interposer Splitting Restores Dual-Layer Smartphones",
+   "desc": "Stacked AP and RF motherboards pack hundreds of micro-connections around a fragile perimeter interposer.",
+   "cat": "Logic Board Level",
+   "date": "Aug 2026",
+   "img": "dual-layer.webp",
+   "body": "<p>Modern flagship phones reduce PCB footprint by stacking the Application Processor (AP) board directly over the RF/baseband layer via an intermediate solder frame. While space-efficient, impact drops or thermal cycling routinely fracture perimeter solder joints—causing No Service, boot loops, missing Wi-Fi, or sudden dead-short faults.</p>\n    <h2>Why Controlled Preheating Matters</h2>\n    <p>Unregulated hot air warps multi-layer PCBs and pops adjacent underfilled IC balls.</p>\n    <ul>\n      <li>Closed-loop bottom preheating at controlled alloy melt curves</li>\n      <li>Complete perimeter interposer dressing with leaded low-temp solder</li>\n      <li>Diode-mode impedance check on RF &amp; power rails prior to re-bonding</li>\n      <li>Test-fixture boot validation before sealing the sandwich board</li>\n    </ul>\n    <h2>Partner Takeaway</h2>\n    <p>Local repair shops no longer need to declare stacked-board failures unrepairable—outsourcing interposer work to BNB Micro Tech unlocks same-day recovery margins without investing in specialized jigs.</p>"
+  },
+  {
+   "slug": "isolating-vdd-main-short-circuits-under-45X-optics",
+   "title": "Isolating VDD_MAIN Short Circuits Under 45X Stereo Optics",
+   "desc": "Blind voltage injection destroys intact CPUs; diagnostic current-limiting and thermal localization pinpoint exact failing rails.",
+   "cat": "Component R&D",
+   "date": "Aug 2026",
+   "img": "ic-replacement.webp",
+   "body": "<p>When a shorted motherboard pulls full bench power supply current immediately upon connection, amateur probing risks burning internal copper planes or permanently damaging non-replaceable processor silicon. Systematic diagnostics starts with schematic block isolation, bench DC current graphs, and micro-thermal signature capture.</p>\n    <h2>Precision Before Heat</h2>\n    <p>Replacing only the failed SMD capacitor or PMIC preserves factory underfill across the rest of the board.</p>\n    <ul>\n      <li>Diode-mode baseline comparison against healthy reference boards</li>\n      <li>Low-voltage current-limited thermal camera localization</li>\n      <li>45X stereo zoom inspection of ceramic bypass capacitors &amp; Hydra ICs</li>\n      <li>Post-rework quiescent current verification before reassembly</li>\n    </ul>\n    <h2>Reliable Outcomes</h2>\n    <p>Disciplined rail diagnostics raises first-pass restoration yield and prevents repeat comebacks for partner stores.</p>"
+  },
+  {
+   "slug": "ultrasonic-cavitation-vs-liquid-corrosion",
+   "title": "Ultrasonic Cavitation & 0.01mm Trace Reconstruction in Water Damage",
+   "desc": "Surface brushing never removes conductive salts trapped beneath BGA shields; staged chemical cavitation halts corrosion.",
+   "cat": "Cavitation Recovery",
+   "date": "Jul 2026",
+   "img": "ultrasonic-bath.webp",
+   "body": "<p>Water-damaged smartphones and laptops often turn back on briefly before suffering progressive failure days later as leftover moisture corrodes backlight boost coils, display FPC pins, and I2C pull-up resistors.</p>\n    <h2>De-Oxidation &amp; Jumper Engineering</h2>\n    <p>Stopping electrolytic damage early protects irreplaceable user data and core SoC silicon.</p>\n    <ul>\n      <li>Targeted PCB ultrasonic cavitation removes hidden ionic residue</li>\n      <li>Immediate inspection &amp; replacement of tarnished tantalum and MLCC capacitors</li>\n      <li>Surgical 0.01mm enameled copper jumper traces under 45X magnification</li>\n      <li>Protective UV solder mask cures rebuilt pads permanently</li>\n    </ul>\n    <h2>Speed Counts</h2>\n    <p>Same-day ultrasonic triage turns critical liquid-damaged devices back into stable daily drivers.</p>"
+  },
+  {
+   "slug": "preserving-truetone-eeprom-and-zero-cycle-bms",
+   "title": "TrueTone EEPROM Transfer & BMS Micro-Welding Without System Warnings",
+   "desc": "Hardware serialization locks modern OLED panels and battery cells unless calibration data and original BMS ICs are preserved.",
+   "cat": "Optics & Power",
+   "date": "Jul 2026",
+   "img": "bms-weld.webp",
+   "body": "<p>Customers upgrading or servicing flagship smartphones increasingly notice serialized part warnings that suppress battery health telemetry or strip TrueTone color accuracy. Our Display Optics and Energy Architecture benches bridge this gap using serialized EEPROM transfer and cold dual-pulse BMS spot-welding.</p>\n    <h2>OEM-Parity Behavior</h2>\n    <p>Preserving serialized silicon eliminates software warnings while restoring fresh hardware endurance.</p>\n    <ul>\n      <li>Factory-calibrated Super Retina XDR / LTPO OLED optical replacement</li>\n      <li>TrueTone serial transfer and 120Hz ProMotion integrity verification</li>\n      <li>Zero-cycle high-capacity cells micro-welded onto original BMS flex boards</li>\n      <li>Thermal safety &amp; impedance load testing prior to handover</li>\n    </ul>\n    <h2>Refurbisher &amp; Dealer Advantage</h2>\n    <p>Clean system diagnostics directly increases resale confidence and device trade-in value for partner shops.</p>"
+  },
+  {
+   "slug": "emergency-chip-off-nand-forensics",
+   "title": "Emergency Chip-Off Forensics for Physically Crushed Logic Boards",
+   "desc": "When a board suffers catastrophic fracture or corrosion, extracting healthy NAND and paired logic recovers priceless data.",
+   "cat": "Data Extraction",
+   "date": "Jun 2026",
+   "img": "nand-chipoff.webp",
+   "body": "<p>Most local repair shops walk away once a crushed motherboard loses internal copper layers. At BNB Micro Tech, dead motherboards do not equal lost memories—our forensic bench carefully removes intact BGA memory packages and paired decryption ICs for donor transfer or direct socket readout.</p>\n    <h2>Precision Extraction Protocol</h2>\n    <p>Zero-stress desoldering keeps raw silicon dies intact through thermal extraction.</p>\n    <ul>\n      <li>Underfill softening &amp; ultrasonic pad preservation during IC lift</li>\n      <li>Direct BGA socket readouts for supported unencrypted storage ICs</li>\n      <li>Paired CPU + NAND transplant onto tested donor carrier PCBs</li>\n      <li>24 - 48 hour encrypted backup turnaround for urgent B2B partner cases</li>\n    </ul>\n    <h2>Confidentiality First</h2>\n    <p>Every forensic intake follows strict chain-of-custody isolation until data is safely backed up.</p>"
+  },
+  {
+   "slug": "scaling-b2b-electronics-repair-across-india",
+   "title": "Solving the Chip-Level Skill & Equipment Gap for India's Repair Market",
+   "desc": "With India's personal device repair segment reaching ₹14,250 Cr, shops need trusted chip-level labs rather than costly capex.",
+   "cat": "B2B Ecosystem",
+   "date": "Jun 2026",
+   "img": "lab-wide.webp",
+   "body": "<p>Independent mobile shops and dealers excel at customer intake and modular swaps—but complex multilayer motherboard failures require expensive stereo microscopes, BGA rework stations, thermal cameras, and senior micro-soldering engineers. BNB Micro Tech bridges this infrastructure divide across India.</p>\n    <h2>B2B-First Partnership Model</h2>\n    <p>Retail repair shops expand capability and keep customer loyalty without buying ₹10L+ bench equipment.</p>\n    <ul>\n      <li>Dedicated B2B turnaround across iPhone, Samsung, Xiaomi, OPPO, Vivo, MacBook &amp; laptops</li>\n      <li>Transparent diagnostics, B2B volume pricing, and per-job inspection clarity</li>\n      <li>Phase-wise digital platform (bnbmicrotech.vercel.app) for live job tracking</li>\n      <li>Hands-on technical training &amp; consultation to uplift partner stores</li>\n    </ul>\n    <h2>Building Nationwide Infrastructure</h2>\n    <p>Headquartered in Gwalior with multi-city lab expansion planned, BNB Micro Tech is industrializing chip-level service.</p>"
+  }
+ ],
+ "legal": [
+  {
+   "slug": "privacy-policy",
+   "title": "Privacy Policy",
+   "desc": "India's trusted B2B chip-level electronics repair partner. Precision diagnostics, IC replacement, BGA reballing, and motherboard restoration under 45X stereo microscopy.",
+   "body": "<h2>Information We Collect</h2>\n    <p>When B2B repair partners, service centres, or dealers submit repair tickets or contact requests, BNB Micro Tech India Private Limited may collect:</p>\n    <ul>\n      <li>Partner name, business name, and operational role</li>\n      <li>Phone number (+91 9755526456) and email address (bnbmicrotechindia@gmail.com)</li>\n      <li>Device model descriptors, serial/diagnostic metadata, and shipping/dispatch address</li>\n      <li>Service history and repair ticket notes logged for turnaround coordination</li>\n    </ul>\n\n    <h2>Data Privacy During Device &amp; Chip-Off Forensics</h2>\n    <p>BNB Micro Tech enforces strict chain-of-custody hygiene during emergency NAND chip-off forensics and motherboard restoration. We repair hardware faults without inspecting or cloning user files except when explicitly authorized in writing for emergency data extraction.</p>\n\n    <h2>How We Use Partner Information</h2>\n    <ul>\n      <li>Providing board-level diagnostic assessments, quotations, and status updates</li>\n      <li>Managing B2B volume repair contracts and express SLA dispatch</li>\n      <li>Delivering technical support and training coordination</li>\n    </ul>\n\n    <h2>Contact Us</h2>\n    <p>Questions regarding privacy or device chain-of-custody can be sent to <a href=\"mailto:bnbmicrotechindia@gmail.com\">bnbmicrotechindia@gmail.com</a> or through our <a href=\"../../contact/index.html\">Contact Page</a>.</p>"
+  },
+  {
+   "slug": "terms-conditions",
+   "title": "Terms & Conditions",
+   "desc": "India's trusted B2B chip-level electronics repair partner. Precision diagnostics, IC replacement, BGA reballing, and motherboard restoration under 45X stereo microscopy.",
+   "body": "<h2>Acceptance of B2B Terms</h2>\n    <p>By engaging BNB Micro Tech India Private Limited for chip-level diagnostics, motherboard restoration, or B2B job outsourcing via this site or https://bnbmicrotech.vercel.app/, partners agree to the inspection and servicing protocols below.</p>\n\n    <h2>Diagnostic &amp; Board-Level Risk Acknowledgment</h2>\n    <p>Severely shorted, liquid-damaged, or previously reworked motherboards may exhibit progressive faults during ultrasonic de-oxidation or BGA thermal rework. All diagnostic findings and quotations are reviewed with the partner prior to complex silicon replacement or dual-layer splitting.</p>\n\n    <h2>Quotations &amp; Turnaround Windows</h2>\n    <p>Estimated completion windows (45 Minutes Express, 2–4 Hours IC Replacement, Same-Day Interposer Split, 24–48 Hours Chip-Off Forensics) commence upon component lab intake verification and written or portal approval.</p>\n\n    <h2>Intellectual Property &amp; Contact</h2>\n    <p>All brand assets and technical documentation belong to BNB Micro Tech India Private Limited (C/o Bhoop Singh Srivas, Shivam Shopping Center, Defence Colony (Gwalior), Gird, Gwalior, Madhya Pradesh, India, 474002). For support, contact <a href=\"mailto:bnbmicrotechindia@gmail.com\">bnbmicrotechindia@gmail.com</a> or call <a href=\"tel:+919755526456\">+91 9755526456</a>.</p>"
+  }
+ ]
+}

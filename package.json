@@ -2,10 +2,11 @@
   "name": "bnb-micro-tech-website",
   "version": "1.0.0",
   "private": true,
-  "description": "BNB Micro Tech India Private Limited static multi-page website built with the Armature design system and bundled fonts/assets.",
+  "description": "BNB Micro Tech India Private Limited static multi-page website.",
   "type": "module",
   "scripts": {
     "start": "node tools/preview-server.mjs",
-    "dev": "node tools/preview-server.mjs"
+    "dev": "node tools/preview-server.mjs",
+    "build": "node tools/build-site.mjs"
   }
 }
