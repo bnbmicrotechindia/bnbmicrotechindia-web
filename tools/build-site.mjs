@@ -7,14 +7,84 @@ import * as S from "./sections.mjs";
 const { DATA, SERVICES, NAME, PHONE, TEL, MAIL, ADDRESS, ROOT, esc, map, icon, bar } = S;
 const SITE = "https://bnbmicrotech.vercel.app/";
 const NAV = [["about", "About"], ["services", "Services"], ["growth", "Growth"], ["blog", "Blog"], ["contact", "Contact"]];
+const SITEMAP_ENTRIES = [];
+const TODAY = new Date().toISOString().slice(0, 10);
 
-function page({ file, title, desc, active = "", body, absolute = false }) {
+const ORG_LD = {
+  "@type": "ElectronicsRepair",
+  "@id": `${SITE}#organization`,
+  name: NAME,
+  alternateName: "BNB Micro Tech",
+  url: SITE,
+  logo: `${SITE}assets/images/bnb-crest-icon.png`,
+  image: `${SITE}assets/images/og-cover.jpg`,
+  telephone: PHONE,
+  email: MAIL,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Office No. 102, Vidyapati Building, Janjeerwala Square, New Palasia",
+    addressLocality: "Indore",
+    addressRegion: "Madhya Pradesh",
+    addressCountry: "IN",
+  },
+  areaServed: { "@type": "Country", name: "India" },
+};
+
+function buildJsonLd({ file, canonical, full, desc, ld }) {
+  const graph = [];
+  if (file === "index.html") {
+    graph.push(ORG_LD);
+    graph.push({
+      "@type": "WebSite",
+      "@id": `${SITE}#website`,
+      url: SITE,
+      name: NAME,
+      publisher: { "@id": `${SITE}#organization` },
+      inLanguage: "en-IN",
+    });
+  } else if (file === "contact/index.html") {
+    graph.push(ORG_LD);
+  }
+  graph.push({
+    "@type": "WebPage",
+    "@id": `${canonical}#webpage`,
+    url: canonical,
+    name: full,
+    description: desc,
+    isPartOf: { "@id": `${SITE}#website` },
+    inLanguage: "en-IN",
+  });
+  const parts = file.replace(/index\.html$/, "").split("/").filter(Boolean);
+  if (parts.length > 0) {
+    const items = [{ "@type": "ListItem", position: 1, name: "Home", item: SITE }];
+    let acc = SITE;
+    parts.forEach((seg, i) => {
+      acc += `${seg}/`;
+      items.push({
+        "@type": "ListItem",
+        position: i + 2,
+        name: i === parts.length - 1 ? full.replace(/ \| BNB Micro Tech$/, "") : seg.replace(/-/g, " "),
+        item: acc,
+      });
+    });
+    graph.push({ "@type": "BreadcrumbList", itemListElement: items });
+  }
+  if (ld) graph.push(ld);
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+}
+
+function page({ file, title, desc, active = "", body, absolute = false, priority = "0.8", changefreq = "monthly", noindex = false, ld = null }) {
   const r = absolute ? "/" : "../".repeat(file.split("/").length - 1);
   const links = map(NAV, ([k, l]) => `<a href="${r}${k}/index.html"${k === active ? ' aria-current="page"' : ""}>${l}</a>`);
   const full = title === NAME ? `${NAME}: smartphone and laptop motherboard restoration` : `${title} | BNB Micro Tech`;
   const canonical = `${SITE}${file === "index.html" ? "" : file.replace(/index\.html$/, "")}`;
   const ogImage = `${SITE}assets/images/og-cover.jpg`;
   const ogAlt = "BNB Micro Tech India Private Limited — Component Lab";
+  const robots = noindex
+    ? "noindex, nofollow"
+    : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+  const ldScript = noindex ? "" : `\n<script type="application/ld+json">${buildJsonLd({ file, canonical, full, desc, ld })}</script>`;
+  if (!noindex) SITEMAP_ENTRIES.push({ loc: canonical, priority, changefreq });
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -22,8 +92,10 @@ function page({ file, title, desc, active = "", body, absolute = false }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(desc)}">
+<meta name="robots" content="${robots}">
 <meta name="theme-color" content="#030a12">
 <link rel="canonical" href="${esc(canonical)}">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(NAME)}">
 <meta property="og:locale" content="en_IN">
@@ -46,7 +118,7 @@ function page({ file, title, desc, active = "", body, absolute = false }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Montserrat:ital,wght@0,400..800;1,700&display=swap">
-<link rel="stylesheet" href="${r}css/styles.css">
+<link rel="stylesheet" href="${r}css/styles.css">${ldScript}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -86,7 +158,7 @@ ${body(r)}
 }
 
 page({
-  file: "index.html", title: NAME,
+  file: "index.html", title: NAME, priority: "1.0", changefreq: "weekly",
   desc: "India's B2B chip-level electronics repair partner: precision diagnostics, IC replacement, BGA reballing and motherboard restoration under 45X stereo microscopy.",
   body: (r) => S.hero(r) + S.about(r) + S.vision(r) + S.challenges() + S.solution() + S.offering(r) + S.apart() + S.market(r, true) + S.closing(r),
 });
@@ -104,7 +176,7 @@ page({
 });
 
 page({
-  file: "services/index.html", active: "services", title: "Services",
+  file: "services/index.html", active: "services", title: "Services", priority: "0.9", changefreq: "weekly",
   desc: "Six chip-level repair services: IC replacement, dual-layer splitting, ultrasonic water damage recovery, OLED and TrueTone, BMS micro-weld and chip-off forensics.",
   body: (r) => S.offering(r, "h1") + S.solution() + S.closing(r),
 });
@@ -116,7 +188,16 @@ const BENCH = {
 };
 for (const s of SERVICES) {
   page({
-    file: `services/${s.slug}/index.html`, active: "services", title: s.title, desc: s.desc,
+    file: `services/${s.slug}/index.html`, active: "services", title: s.title, desc: s.desc, priority: "0.9",
+    ld: {
+      "@type": "Service",
+      name: s.title,
+      serviceType: s.title,
+      description: s.desc,
+      provider: { "@id": `${SITE}#organization` },
+      areaServed: { "@type": "Country", name: "India" },
+      image: `${SITE}assets/images/${s.img}`,
+    },
     body: (r) => `<section class="cover cover--split"><div class="wrap split split--mid">
   <div><p class="kind">${icon(s.icon)}${esc(s.cat)}</p><h1>${esc(s.title)}</h1><p class="lead">${esc(s.desc)}</p><div class="row"><a class="btn btn--cyan" href="${r}contact/index.html?service=${s.slug}#request">Book this service</a><a class="btn btn--line" href="${r}lab-benchmarks/index.html">Lab specifications</a></div></div>
   <img class="framed" src="${r}assets/images/${s.img}" alt="${esc(s.title)} on the bench" width="1200" height="900">
@@ -152,7 +233,15 @@ page({
 
 for (const p of DATA.posts) {
   page({
-    file: `blog/${p.slug}/index.html`, active: "blog", title: p.title, desc: p.desc,
+    file: `blog/${p.slug}/index.html`, active: "blog", title: p.title, desc: p.desc, priority: "0.7",
+    ld: {
+      "@type": "BlogPosting",
+      headline: p.title,
+      description: p.desc,
+      image: `${SITE}assets/images/${p.img}`,
+      author: { "@id": `${SITE}#organization` },
+      publisher: { "@id": `${SITE}#organization` },
+    },
     body: (r) => S.pageHead(esc(p.title), esc(p.desc), `<p class="meta">${esc(p.cat)}, ${p.date}</p>`) + `
 <section class="white"><article class="wrap prose prose--article"><img src="${r}assets/images/${p.img}" alt="" width="1200" height="900">${p.body}</article></section>
 <section class="grey"><div class="wrap">${bar("More from the bench")}<div class="posts">${map(DATA.posts.filter((x) => x !== p).slice(0, 3), (x) => S.postCard(r, x))}</div></div></section>
@@ -161,7 +250,7 @@ ${S.closing(r)}`,
 }
 
 page({
-  file: "contact/index.html", active: "contact", title: "Contact",
+  file: "contact/index.html", active: "contact", title: "Contact", priority: "0.9",
   desc: `Send a board or ask for partner pricing. Call ${PHONE} or email ${MAIL}.`,
   body: () => `<section class="grey closing"><div class="wrap"><div class="closing__photo"><img src="../assets/images/contact-shield.webp" alt="" width="1800" height="847"><div class="closing__card"><h1>Contact us</h1><p>Send a board, ask for partner pricing, or talk through a fault with our bench.</p></div></div>${S.contactRow()}</div></section>
 <section class="slate" id="request"><div class="wrap split">
@@ -182,12 +271,34 @@ page({
 
 for (const l of DATA.legal) {
   page({
-    file: `legal-pages/${l.slug}/index.html`, title: l.title, desc: l.desc,
+    file: `legal-pages/${l.slug}/index.html`, title: l.title, desc: l.desc, priority: "0.3", changefreq: "yearly",
     body: () => S.pageHead(esc(l.title), `${NAME}, Indore, Madhya Pradesh`) + `<section class="white"><div class="wrap prose prose--article">${l.body}</div></section>`,
   });
 }
 
 page({
-  file: "404.html", title: "Page not found", desc: "This page does not exist.", absolute: true,
+  file: "404.html", title: "Page not found", desc: "This page does not exist.", absolute: true, noindex: true,
   body: () => S.pageHead("We couldn’t find that page", "The link may be old or mistyped. Start again from the home page or look through our services.", `<div class="row"><a class="btn btn--cyan" href="/index.html">Go to home</a><a class="btn btn--line" href="/services/index.html">See our services</a></div>`),
 });
+
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${SITEMAP_ENTRIES.map((u) => `  <url>
+    <loc>${esc(u.loc)}</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>${u.changefreq}</changefreq>
+    <priority>${u.priority}</priority>
+  </url>`).join("\n")}
+</urlset>
+`;
+fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemapXml);
+console.log("built sitemap.xml");
+
+const robotsTxt = `User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: ${SITE}sitemap.xml
+`;
+fs.writeFileSync(path.join(ROOT, "robots.txt"), robotsTxt);
+console.log("built robots.txt");
