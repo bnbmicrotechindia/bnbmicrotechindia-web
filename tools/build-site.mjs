@@ -78,7 +78,7 @@ page({
 page({
   file: "about/index.html", active: "about", title: "About us",
   desc: "Who we are, our vision, mission and values, and the directors of BNB Micro Tech India Private Limited.",
-  body: (r) => S.pageHead("The repair bench behind India’s repair shops", "A specialized B2B chip-level electronics repair company in Gwalior, Madhya Pradesh.") + S.about(r) + S.vision(r) + S.landscape() + S.visionaries(r) + S.closing(r),
+  body: (r) => S.pageHead("The repair bench behind India’s repair shops", "A specialized B2B chip-level electronics repair company in Indore, Madhya Pradesh.") + S.about(r) + S.vision(r) + S.landscape() + S.visionaries(r) + S.closing(r),
 });
 
 page({
@@ -114,8 +114,8 @@ ${S.closing(r)}`,
 
 page({
   file: "lab-benchmarks/index.html", title: "Lab specifications",
-  desc: "45X stereo bench equipment, supported devices and target turnaround times at the BNB Micro Tech component lab in Gwalior.",
-  body: (r) => `<section class="cover cover--split"><div class="wrap split split--mid"><div><h1>45X component lab</h1><p class="lead">The bench equipment, supported devices and target turnaround times at our Gwalior lab.</p><div class="row"><a class="btn btn--cyan" href="${r}contact/index.html#request">Send a repair job</a></div></div><img class="framed" src="${r}assets/images/lab-wide.webp" alt="Component lab with microscope benches" width="1600" height="667"></div></section>
+  desc: "45X stereo bench equipment, supported devices and target turnaround times at the BNB Micro Tech component lab in Indore.",
+  body: (r) => `<section class="cover cover--split"><div class="wrap split split--mid"><div><h1>45X component lab</h1><p class="lead">The bench equipment, supported devices and target turnaround times at our Indore lab.</p><div class="row"><a class="btn btn--cyan" href="${r}contact/index.html#request">Send a repair job</a></div></div><img class="framed" src="${r}assets/images/lab-wide.webp" alt="Component lab with microscope benches" width="1600" height="667"></div></section>
 <section class="slate"><div class="wrap">${bar("On the bench")}<div class="ticks">${map([
     ["Stereo magnification", "45X continuous trinocular optics for micro-soldering and inspection."],
     ["Thermal imaging", "High-resolution infrared camera for locating motherboard faults."],
@@ -150,7 +150,7 @@ page({
   body: () => `<section class="grey closing"><div class="wrap"><div class="closing__photo"><img src="../assets/images/contact-shield.webp" alt="" width="1800" height="847"><div class="closing__card"><h1>Contact us</h1><p>Send a board, ask for partner pricing, or talk through a fault with our bench.</p></div></div>${S.contactRow()}</div></section>
 <section class="slate" id="request"><div class="wrap split">
   <div>${bar("Send a repair job")}<p>Fill in the form and choose WhatsApp or email. Your message opens ready to send, with these details filled in.</p>
-  <ol class="how"><li>Tell us the device and the fault.</li><li>We confirm how to get the board to our Gwalior lab.</li><li>We diagnose it and share a quotation with you.</li><li>We repair it, test it and send it back.</li></ol></div>
+  <ol class="how"><li>Tell us the device and the fault.</li><li>We confirm how to get the board to our Indore lab.</li><li>We diagnose it and share a quotation with you.</li><li>We repair it, test it and send it back.</li></ol></div>
   <form class="form" data-request>
     <label>Your name<input name="name" autocomplete="name" required></label>
     <label>Shop or company<input name="shop" autocomplete="organization" required></label>
@@ -167,7 +167,7 @@ page({
 for (const l of DATA.legal) {
   page({
     file: `legal-pages/${l.slug}/index.html`, title: l.title, desc: l.desc,
-    body: () => S.pageHead(esc(l.title), `${NAME}, Gwalior, Madhya Pradesh`) + `<section class="white"><div class="wrap prose prose--article">${l.body}</div></section>`,
+    body: () => S.pageHead(esc(l.title), `${NAME}, Indore, Madhya Pradesh`) + `<section class="white"><div class="wrap prose prose--article">${l.body}</div></section>`,
   });
 }
 

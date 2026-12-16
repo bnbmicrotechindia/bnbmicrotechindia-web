@@ -9,7 +9,7 @@ export const NAME = "BNB Micro Tech India Private Limited";
 export const PHONE = "+91 9755526456";
 export const TEL = "tel:+919755526456";
 export const MAIL = "bnbmicrotechindia@gmail.com";
-export const ADDRESS = "C/o Bhoop Singh Srivas, Shivam Shopping Center, Defence Colony (Gwalior), Gird, Gwalior, Madhya Pradesh, India, 474002";
+export const ADDRESS = "Office No. 102, Vidyapati Building, Janjeerwala Square, New Palasia, Indore, Madhya Pradesh";
 
 export const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const map = (list, fn) => list.map(fn).join("");
@@ -255,7 +255,7 @@ export const visionaries = (r) => `<section class="slate people"><div class="wra
 </div></section>`;
 
 // Slide 16
-const MAP_URL = `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent("Shivam Shopping Center, Defence Colony, Gwalior, Madhya Pradesh 474002")}`;
+const MAP_URL = `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent("Office No. 102, Vidyapati Building, Janjeerwala Square, New Palasia, Indore, Madhya Pradesh")}`;
 export const contactRow = () => `<ul class="reach"><li>${icon("call")}<a href="${TEL}">${PHONE}</a></li><li>${icon("mail")}<a href="mailto:${MAIL}">${MAIL}</a></li><li>${icon("pin")}<a href="${MAP_URL}" target="_blank" rel="noopener">${ADDRESS}</a></li></ul>`;
 export const closing = (r) => `<section class="grey closing"><div class="wrap">
   <div class="closing__photo"><img src="${r}assets/images/contact-shield.webp" alt="" width="1800" height="847" loading="lazy"><div class="closing__card"><h2>Have a board you can’t fix in-house?</h2><p>Send it to our bench. We diagnose it, quote it, and repair it for your shop.</p><a class="btn btn--navy" href="${r}contact/index.html#request">Send a repair job</a></div></div>
