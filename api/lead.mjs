@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 
 const SHEETS_SCOPE = "https://www.googleapis.com/auth/spreadsheets";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
+const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxRYo4_pTp5i2X5uc_HxC0-FjqLNHAuR8CzDWPlXci_e7ccR3bq48NIscZNXQPRIuBZ/exec";
 
 function clean(value, max = 300) {
   return String(value ?? "").trim().slice(0, max);
@@ -92,7 +93,7 @@ async function appendViaServiceAccount(lead) {
 }
 
 async function appendViaWebhook(lead) {
-  const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
+  const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL || DEFAULT_WEBHOOK_URL;
   if (!webhookUrl) return false;
 
   const res = await fetch(webhookUrl, {

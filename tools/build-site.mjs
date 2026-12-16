@@ -5,7 +5,7 @@ import path from "node:path";
 import * as S from "./sections.mjs";
 
 const { DATA, SERVICES, NAME, PHONE, TEL, MAIL, ADDRESS, ROOT, esc, map, icon, bar } = S;
-const SITE = "https://bnbmicrotech.vercel.app/";
+const SITE = "https://bnbmicrotechindia.com/";
 const NAV = [["about", "About"], ["services", "Services"], ["growth", "Growth"], ["blog", "Blog"], ["contact", "Contact"]];
 const SITEMAP_ENTRIES = [];
 const TODAY = new Date().toISOString().slice(0, 10);
