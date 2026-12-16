@@ -57,16 +57,51 @@ const plain = (list) => map(list, ([t, d]) => `<article><h3><span>${nb(t)}</span
 
 export const pageHead = (title, lead, extra = "") => `<section class="cover cover--page"><div class="wrap"><h1>${title}</h1><p class="lead">${lead}</p>${extra}</div></section>`;
 
-// Slide 1
-export const hero = (r) => `<section class="cover cover--home">
-  <img class="cover__photo" src="${r}assets/images/hero.webp" alt="Technician placing a chip on a phone motherboard under a 45X stereo microscope" width="1672" height="941" fetchpriority="high">
-  <div class="wrap">
-    <ul class="strip">${map([["phone", "Teardown", "solutions"], ["gear", "Diagnostics", "& repair"], ["scope", "Bench: 45X", "stereo"], ["chip", "IC replacement", "& reballing"], ["laptop", "Smart devices", "service"]], ([i, a, b]) => `<li>${icon(i)}<span><b>${esc(a)}</b>${esc(b)}</span></li>`)}</ul>
-    <h1>Smartphone &amp; laptop <span>motherboard restoration</span></h1>
-    <p class="cover__sub">Precision mobile repair. Advanced IC replacement.</p>
-    <p class="lead">Surgical board-level diagnostics and BGA reballing for smartphones, laptops, MacBooks, iPads and smart devices.</p>
-    <div class="row"><a class="btn btn--cyan" href="${r}contact/index.html#request">Send a repair job</a><a class="btn btn--line" href="${r}services/index.html">See our services</a></div>
-    ${dock()}
+// Slide 1 — Scroll-scrubbed hardware teardown hero (powered by video.mp4 frame sequence)
+export const hero = (r) => `<section class="hero-scrub" data-hero-scrub data-frames-base="${r}assets/frames/frame_" data-frame-count="96">
+  <div class="hero-scrub__sticky">
+    <canvas class="hero-scrub__canvas" data-hero-canvas aria-hidden="true"></canvas>
+    <div class="wrap hero-scrub__wrap">
+      <div class="hero-stage is-active" data-hero-stage="0">
+        <ul class="strip">${map([["phone", "Teardown", "solutions"], ["gear", "Diagnostics", "& repair"], ["scope", "Bench: 45X", "stereo"], ["chip", "IC replacement", "& reballing"], ["laptop", "Smart devices", "service"]], ([i, a, b]) => `<li>${icon(i)}<span><b>${esc(a)}</b>${esc(b)}</span></li>`)}</ul>
+        <h1>Smartphone &amp; laptop <span>motherboard restoration</span></h1>
+        <p class="cover__sub">Precision mobile repair. Advanced IC replacement.</p>
+        <p class="lead">Surgical board-level diagnostics and BGA reballing for smartphones, laptops, MacBooks, iPads and smart devices.</p>
+        <div class="row"><a class="btn btn--cyan" href="${r}contact/index.html#request">Send a repair job</a><a class="btn btn--line" href="${r}services/index.html">See our services</a></div>
+        ${dock()}
+        <p class="hero-scrub__cue">&#8595; Scroll to explode hardware</p>
+      </div>
+
+      <div class="hero-stage" data-hero-stage="1" aria-hidden="true">
+        <span class="hero-stage__tag">Stage 01 // Structural separation</span>
+        <h2>Microscopic Architecture <span>Uncoupled.</span></h2>
+        <p class="lead">Cleanroom disengagement of the unibody chassis, thermal shields, OLED optics, and camera modules to isolate the core dual-layer logic board.</p>
+        <div class="hero-stage__specs">
+          <span>Torque: 0.15 N&middot;m</span>
+          <span>ESD Class 0</span>
+          <span>Isolation: 100%</span>
+        </div>
+      </div>
+
+      <div class="hero-stage" data-hero-stage="2" aria-hidden="true">
+        <span class="hero-stage__tag">Stage 02 // BGA &amp; IC matrix</span>
+        <h2>Component-Level <span>Precision R&amp;D.</span></h2>
+        <p class="lead">From Hydra &amp; Tristar charging ICs to PMIC power rails and 5G baseband modems&mdash;diagnosed under 45X stereo optics with 0.01mm jumper precision.</p>
+        <div class="hero-stage__specs">
+          <span>Optics: 45X Stereo</span>
+          <span>VDD_MAIN Traced</span>
+          <span>BGA Stencil Reball</span>
+        </div>
+      </div>
+
+      <div class="hero-stage" data-hero-stage="3" aria-hidden="true">
+        <span class="hero-stage__tag">Stage 03 // Restoration complete</span>
+        <h2>Board Restored <span>To Factory Spec.</span></h2>
+        <p class="lead">Verified DC current draw, TrueTone EEPROM calibration, and OEM-grade BMS telemetry before dispatch from our Indore component lab.</p>
+        <div class="row"><a class="btn btn--cyan" href="${r}contact/index.html#request">Send a repair job</a><a class="btn btn--line" href="${r}services/index.html">Explore 6 offerings</a></div>
+      </div>
+    </div>
+    <div class="hero-scrub__progress" aria-hidden="true"><div class="hero-scrub__bar" data-hero-progress></div></div>
   </div>
 </section>`;
 
