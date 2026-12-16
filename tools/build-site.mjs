@@ -12,6 +12,9 @@ function page({ file, title, desc, active = "", body, absolute = false }) {
   const r = absolute ? "/" : "../".repeat(file.split("/").length - 1);
   const links = map(NAV, ([k, l]) => `<a href="${r}${k}/index.html"${k === active ? ' aria-current="page"' : ""}>${l}</a>`);
   const full = title === NAME ? `${NAME}: smartphone and laptop motherboard restoration` : `${title} | BNB Micro Tech`;
+  const canonical = `${SITE}${file === "index.html" ? "" : file.replace(/index\.html$/, "")}`;
+  const ogImage = `${SITE}assets/images/og-cover.jpg`;
+  const ogAlt = "BNB Micro Tech India Private Limited — Component Lab";
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -20,11 +23,24 @@ function page({ file, title, desc, active = "", body, absolute = false }) {
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#030a12">
+<link rel="canonical" href="${esc(canonical)}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(NAME)}">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="${esc(canonical)}">
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}assets/images/og-cover.jpg">
+<meta property="og:image" content="${ogImage}">
+<meta property="og:image:secure_url" content="${ogImage}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${ogAlt}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(full)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${ogImage}">
+<meta name="twitter:image:alt" content="${ogAlt}">
 <link rel="icon" type="image/png" href="${r}assets/images/bnb-crest-icon.png">
 <link rel="apple-touch-icon" href="${r}assets/images/bnb-crest-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">

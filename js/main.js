@@ -143,28 +143,53 @@
   const match = [...form.elements.service.options].find((o) => o.dataset.slug && o.dataset.slug === wanted);
   if (match) match.selected = true;
 
-  // The site has no backend, so the request is handed to the visitor's own WhatsApp or mail app.
-  form.addEventListener("submit", (e) => {
+  // Log every repair lead to /api/lead (Google Sheets) and open the visitor's WhatsApp or mail app.
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const data = new FormData(form);
     const get = (k) => String(data.get(k) || "").trim();
+    const email = e.submitter && e.submitter.value === "email";
+    const channel = email ? "email" : "whatsapp";
+    const lead = {
+      name: get("name"),
+      shop: get("shop"),
+      phone: get("phone"),
+      device: get("device"),
+      service: get("service") || "Not sure yet",
+      fault: get("fault"),
+      channel,
+      sourceUrl: location.href,
+    };
+
     const text = [
       "Repair request for BNB Micro Tech",
-      `Name: ${get("name")}`,
-      `Shop: ${get("shop")}`,
-      `Phone: ${get("phone")}`,
-      `Device: ${get("device")}`,
-      `Service: ${get("service") || "Not sure yet"}`,
-      get("fault") && `Fault: ${get("fault")}`,
+      `Name: ${lead.name}`,
+      `Shop: ${lead.shop}`,
+      `Phone: ${lead.phone}`,
+      `Device: ${lead.device}`,
+      `Service: ${lead.service}`,
+      lead.fault && `Fault: ${lead.fault}`,
     ].filter(Boolean).join("\n");
 
-    const email = e.submitter && e.submitter.value === "email";
+    const statusEl = form.querySelector("[data-status]");
+    statusEl.textContent = "Saving your request...";
+
+    const leadPromise = fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(lead),
+      keepalive: true,
+    }).then((r) => r.ok).catch(() => false);
+
     if (email) {
-      location.href = `mailto:bnbmicrotechindia@gmail.com?subject=${encodeURIComponent(`Repair request: ${get("device")}`)}&body=${encodeURIComponent(text)}`;
+      location.href = `mailto:bnbmicrotechindia@gmail.com?subject=${encodeURIComponent(`Repair request: ${lead.device}`)}&body=${encodeURIComponent(text)}`;
     } else {
       window.open(`https://wa.me/919755526456?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     }
-    form.querySelector("[data-status]").textContent =
-      `Your message is ready in ${email ? "your email app" : "WhatsApp"}. Press send there to reach us. If nothing opened, call +91 9755526456.`;
+
+    const saved = await leadPromise;
+    statusEl.textContent = saved
+      ? `Lead logged and your message is ready in ${email ? "your email app" : "WhatsApp"}. Press send there to reach us, or call +91 9755526456.`
+      : `Your message is ready in ${email ? "your email app" : "WhatsApp"}. Press send there to reach us. If nothing opened, call +91 9755526456.`;
   });
 })();
