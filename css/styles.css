@@ -419,3 +419,43 @@ table { width: 100%; text-align: left; }
   .hero-scrub { height: auto; }
   .hero-scrub__sticky { position: relative; top: 0; height: auto; min-height: 520px; padding: 48px 0; }
 }
+
+/* Floating WhatsApp Button */
+.wa-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 60;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(37, 211, 102, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.wa-float:hover,
+.wa-float:focus-visible {
+  background: #1ebe5d;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42), 0 0 0 5px rgba(37, 211, 102, 0.3);
+}
+.wa-float svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+}
+@media (max-width: 600px) {
+  .wa-float {
+    right: 16px;
+    bottom: 16px;
+    width: 50px;
+    height: 50px;
+  }
+  .wa-float svg {
+    width: 26px;
+    height: 26px;
+  }
+}
